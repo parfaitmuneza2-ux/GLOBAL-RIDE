@@ -264,9 +264,107 @@ class _SplitFareSheetState extends State<SplitFareSheet>{final total=TextEditing
 class TranslateScreen extends StatefulWidget{const TranslateScreen({super.key});@override State<TranslateScreen> createState()=>_TranslateScreenState();}
 class _TranslateScreenState extends State<TranslateScreen>{final message=TextEditingController();String language='Kinyarwanda';String output='Your translated message will appear here.';@override void dispose(){message.dispose();super.dispose();}@override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Travel translator')),body:ListView(padding:const EdgeInsets.all(22),children:[const Icon(Icons.translate,color:gold,size:48),const SizedBox(height:12),const Text('Speak across borders',style:TextStyle(fontSize:24,fontWeight:FontWeight.bold)),const SizedBox(height:6),const Text('A translation interface ready for a translation API.',style:TextStyle(color:muted)),const SizedBox(height:20),DropdownButtonFormField<String>(value:language,decoration:const InputDecoration(labelText:'Translate into'),items:const ['Kinyarwanda','English','French','Swahili','Japanese','Spanish'].map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),onChanged:(v)=>setState(()=>language=v??language)),const SizedBox(height:14),TextField(controller:message,maxLines:4,decoration:const InputDecoration(hintText:'Type a message to your driver...',alignLabelWithHint:true)),const SizedBox(height:12),FilledButton(onPressed:(){setState(()=>output=message.text.trim().isEmpty?'Enter a message first.':'Translation service is not connected yet. Your message is ready to send to the translation API.');},child:const Text('TRANSLATE MESSAGE')),const SizedBox(height:18),Container(padding:const EdgeInsets.all(16),decoration:BoxDecoration(color:panel,borderRadius:BorderRadius.circular(15)),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text('OUTPUT · $language',style:const TextStyle(color:gold,fontSize:10,fontWeight:FontWeight.bold)),const SizedBox(height:9),Text(output,style:const TextStyle(color:Colors.white70,height:1.4))]))]));}
 
-class OfflineScreen extends StatefulWidget{const OfflineScreen({super.key});@override State<OfflineScreen> createState()=>_OfflineScreenState();}
-class _OfflineScreenState extends State<OfflineScreen>{bool map=false,receipt=false,contacts=false,phrases=false;@override Widget build(BuildContext context)=>Scaffold(appBar:AppBar(title:const Text('Offline travel kit')),body:ListView(padding:const EdgeInsets.all(22),children:[const Icon(Icons.offline_pin,color:gold,size:50),const SizedBox(height:12),const Text('Prepare before you go offline',style:TextStyle(fontSize:23,fontWeight:FontWeight.bold)),const SizedBox(height:7),const Text('Choose essentials to save in a future offline-ready version. This prototype only tracks your selections locally on this screen.',style:TextStyle(color:muted,height:1.4)),const SizedBox(height:18),_offlineTile('City map','Map tiles for your destination',map,(v)=>setState(()=>map=v),Icons.map_outlined),_offlineTile('Booking receipts','Your trip and hotel confirmations',receipt,(v)=>setState(()=>receipt=v),Icons.receipt_long),_offlineTile('Emergency contacts','Important numbers and trusted contacts',contacts,(v)=>setState(()=>contacts=v),Icons.contact_phone),_offlineTile('Useful phrases','Saved travel phrases and translations',phrases,(v)=>setState(()=>phrases=v),Icons.translate),const SizedBox(height:14),Container(padding:const EdgeInsets.all(14),decoration:BoxDecoration(color:panel,borderRadius:BorderRadius.circular(14)),child:Text('${[map,receipt,contacts,phrases].where((v)=>v).length} of 4 items selected',style:const TextStyle(color:gold,fontWeight:FontWeight.bold)))]));}
-Widget _offlineTile(String title,String detail,bool value,ValueChanged<bool> change,IconData icon)=>Container(margin:const EdgeInsets.only(bottom:10),decoration:BoxDecoration(color:panel,borderRadius:BorderRadius.circular(15)),child:CheckboxListTile(value:value,onChanged:(v)=>change(v??false),activeColor:gold,checkColor:ink,secondary:Icon(icon,color:gold),title:Text(title,style:const TextStyle(fontWeight:FontWeight.bold)),subtitle:Text(detail,style:const TextStyle(color:muted,fontSize:10))));}
+class OfflineScreen extends StatefulWidget {
+  const OfflineScreen({super.key});
+  @override
+  State<OfflineScreen> createState() => _OfflineScreenState();
+}
+
+class _OfflineScreenState extends State<OfflineScreen> {
+  bool map = false, receipt = false, contacts = false, phrases = false;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Offline travel kit')),
+        body: ListView(
+          padding: const EdgeInsets.all(22),
+          children: [
+            const Icon(Icons.offline_pin, color: gold, size: 50),
+            const SizedBox(height: 12),
+            const Text(
+              'Prepare before you go offline',
+              style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 7),
+            const Text(
+              'Choose essentials to save in a future offline-ready version. This prototype only tracks your selections locally on this screen.',
+              style: TextStyle(color: muted, height: 1.4),
+            ),
+            const SizedBox(height: 18),
+            _offlineTile(
+              'City map',
+              'Map tiles for your destination',
+              map,
+              (value) => setState(() => map = value),
+              Icons.map_outlined,
+            ),
+            _offlineTile(
+              'Booking receipts',
+              'Your trip and hotel confirmations',
+              receipt,
+              (value) => setState(() => receipt = value),
+              Icons.receipt_long,
+            ),
+            _offlineTile(
+              'Emergency contacts',
+              'Important numbers and trusted contacts',
+              contacts,
+              (value) => setState(() => contacts = value),
+              Icons.contact_phone,
+            ),
+            _offlineTile(
+              'Useful phrases',
+              'Saved travel phrases and translations',
+              phrases,
+              (value) => setState(() => phrases = value),
+              Icons.translate,
+            ),
+            const SizedBox(height: 14),
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: panel,
+                borderRadius: BorderRadius.circular(14),
+              ),
+              child: Text(
+                '${[map, receipt, contacts, phrases].where((value) => value).length} of 4 items selected',
+                style: const TextStyle(
+                  color: gold,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+
+  Widget _offlineTile(
+    String title,
+    String detail,
+    bool value,
+    ValueChanged<bool> change,
+    IconData icon,
+  ) =>
+      Container(
+        margin: const EdgeInsets.only(bottom: 10),
+        decoration: BoxDecoration(
+          color: panel,
+          borderRadius: BorderRadius.circular(15),
+        ),
+        child: CheckboxListTile(
+          value: value,
+          onChanged: (value) => change(value ?? false),
+          activeColor: gold,
+          checkColor: ink,
+          secondary: Icon(icon, color: gold),
+          title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
+          subtitle: Text(
+            detail,
+            style: const TextStyle(color: muted, fontSize: 10),
+          ),
+        ),
+      );
+}
 
 
 // -----------------------------------------------------------------------------
